@@ -1,16 +1,25 @@
 # AI-Powered Autonomous Enterprise Operations
 
-**An interactive incident-response simulator from Team A’s Design Kata.**
+## [▶ Open the live demo](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/)
 
-An order queue is slowing down while orders are still getting through. The demo follows that early warning through triage, an on-call approval, a proposed worker increase, and a recovery check. It also shows where the workflow stops when the evidence or approval is missing.
+[![Team A Design Kata demo cover showing the order queue and a button to open the live demo](docs/live-demo-cover.webp)](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/)
 
-[Open the live demo](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/) · [Browse the source](codebase/) · [Run locally](#run-locally)
+**Try it in your browser.** Follow a rising order queue from the first warning to on-call approval and a recovery check. Then try the weak-evidence path to see when the case passes to a person.
 
-[![Animated walkthrough showing the queue warning, approval, recovery and handoff](docs/incident-walkthrough.gif)](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/)
+[Run the incident](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/#incident) · [Explore the architecture](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/#architecture) · [Try the capacity calculator](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/#capacity) · [Run locally](#run-locally)
 
-[View the still preview](docs/overview.jpg)
+### Approval, recovery and handoff
 
-The website runs scripted scenarios and capacity calculations in the browser. All incident data is illustrative. The architecture describes how a future platform could connect agents and enterprise tools.
+[![Animated preview of three incident states: approval pending, recovery verified and handed off](docs/incident-outcomes.webp)](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/#incident)
+
+<details>
+<summary>Watch the full 14-second walkthrough</summary>
+
+[![Full animated walkthrough from the opening screen to warning, approval, recovery and handoff](docs/incident-walkthrough.gif)](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/)
+
+</details>
+
+The website runs scripted scenarios and capacity calculations using illustrative data. The architecture describes how a future platform could connect agents and enterprise tools.
 
 ## Explore the demo
 
@@ -21,7 +30,7 @@ The website runs scripted scenarios and capacity calculations in the browser. Al
 
 ## Where decisions and writes happen
 
-![The architecture explorer showing the request-to-record path and the trust zones](docs/architecture.jpg)
+[![The architecture explorer showing the request-to-record path and the trust zones](docs/architecture.jpg)](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/#architecture)
 
 - **Signal intake and cases.** The proposed intake deduplicates alerts before they become cases. The Case API serves case status, and the existing IT service management system (ITSM) owns the authoritative case record.
 - **Agents and evidence.** The workflow delegates a typed task. The agent uses approved, access-scoped knowledge and returns a structured recommendation with supporting evidence.
@@ -31,6 +40,8 @@ The website runs scripted scenarios and capacity calculations in the browser. Al
 Team A proposed managed Kubernetes, PostgreSQL with pgvector, durable queues and OpenTelemetry for a pilot. The design starts with one service domain, one ITSM integration and one reversible runbook. A three-zone primary accepts writes, with a passive recovery region that enables its broker after fencing and reconciliation. These are design choices. The website runs no model calls, infrastructure changes or writes to enterprise systems.
 
 ## Capacity assumptions
+
+[![The calculator shows 60 peak calls per minute and 600 calls per minute under the stress assumption](docs/capacity-preview.jpg)](https://adityayadav97.github.io/ai-autonomous-enterprise-operations/#capacity)
 
 The calculator uses arithmetic to estimate demand. The inputs and quota are adjustable planning assumptions.
 
