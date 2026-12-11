@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Team A's design for AI Powered Autonomous Enterprise Operations.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101c19">
+  <title>AI Powered Autonomous Enterprise Operations | Team A</title>
+  <script>
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem("kata-theme"); } catch {}
+      const theme = saved === "light" || saved === "dark" ? saved
+        : window.matchMedia?.("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame mast-inner">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="38" height="38">
+        <span class="brand-team">Team A</span>
+      </a>
+      <nav class="navigation" aria-label="Sections">
+        <a href="#incident">Incident</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#capacity">Capacity</a>
+        <a href="#team">Team</a>
+      </nav>
+      <button type="button" class="theme-button" id="theme-toggle" aria-pressed="false">
+        <svg class="sun-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>
+        </svg>
+        <svg class="moon-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M20.5 14.6A8.9 8.9 0 0 1 9.4 3.5 9 9 0 1 0 20.5 14.6Z"/>
+        </svg>
+        <span data-theme-label class="sr-only">Switch theme</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="kata-title">
+      <div class="frame hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-kicker">DESIGN KATA <span>TEAM A</span></p>
+          <h1 id="kata-title">AI Powered Autonomous <span>Enterprise Operations</span></h1>
+          <p class="hero-thesis">Explore how an operations platform could detect incidents early, coordinate specialist agents and execute approved actions through existing systems.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" id="run-incident" href="#incident">Run the incident <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#architecture">Explore the architecture</a>
+          </div>
+        </div>
+        <figure class="hero-figure" aria-labelledby="visual-label">
+          <div class="figure-head">
+            <div><span class="figure-label" id="visual-label">Order processing</span><span class="figure-sub">Queue age</span></div>
+            <span class="sample-pill">Illustrative case</span>
+          </div>
+          <svg class="signal-graphic" viewBox="0 0 420 192" role="img" aria-labelledby="queue-title queue-desc">
+            <title id="queue-title">A rising queue age triggers triage</title>
+            <desc id="queue-desc">The illustrative signal rises through the early warning threshold and triggers triage while orders still complete.</desc>
+            <defs>
+              <pattern id="queue-grid-pattern" width="35" height="31" patternUnits="userSpaceOnUse">
+                <path d="M35 0H0V31" fill="none" stroke="var(--figure-grid)" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="queue-signal-fill" x2="0" y2="1">
+                <stop offset="0%" stop-color="#79e7be" stop-opacity=".22"/>
+                <stop offset="100%" stop-color="#79e7be" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="418" height="190" rx="5" fill="url(#queue-grid-pattern)"/>
+            <path d="M0 84H420" stroke="var(--figure-amber)" stroke-dasharray="5 6" stroke-opacity=".65"/>
+            <text x="12" y="73" fill="var(--figure-amber)" font-size="12">Early warning threshold</text>
+            <path d="M0 159 48 157 85 146 120 150 156 131 191 136 226 110 254 103 287 82 316 74 346 54 380 51 419 24 V192H0Z" fill="url(#queue-signal-fill)"/>
+            <path class="queue-signal" pathLength="100" d="M0 159 48 157 85 146 120 150 156 131 191 136 226 110 254 103 287 82 316 74 346 54 380 51 419 24" fill="none" stroke="var(--figure-mint)" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M287 82V191" stroke="var(--figure-mint)" stroke-dasharray="4 5" stroke-opacity=".5"/>
+            <circle class="queue-alert" cx="287" cy="82" r="10" fill="var(--figure-mint)" opacity=".19"/>
+            <circle cx="287" cy="82" r="4.5" fill="var(--figure-mint)"/>
+            <text x="301" y="109" fill="var(--figure-mint)" font-size="12" font-weight="700">Triage starts</text>
+          </svg>
+          <figcaption class="figure-stages">
+            <span><span class="figure-node" aria-hidden="true"></span>Detect</span>
+            <span><span class="figure-node figure-node-approval" aria-hidden="true"></span>Approve</span>
+            <span><span class="figure-node" aria-hidden="true"></span>Verify</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section incident-section" id="incident" aria-labelledby="incident-title">
+      <div class="frame">
+        <div class="section-lead">
+          <div>
+            <p class="eyebrow">Incident response</p>
+            <h2 id="incident-title">Order queue recovery</h2>
+          </div>
+          <p>Follow an early warning from intake to a bounded production change, or see when control passes to the on-call owner.</p>
+        </div>
+        <div class="trace-shell">
+          <div class="trace-toolbar">
+            <div class="trace-toolbar-title"><span class="mode-label">Simulation</span><span class="toolbar-context">Order processing</span></div>
+            <div class="scenario-options" id="scenario-options" role="group" aria-label="Incident scenario"></div>
+          </div>
+          <div class="trace-steps" id="trace-steps" aria-label="Incident steps"></div>
+          <div class="trace-detail" id="trace-detail"></div>
+          <div class="trace-controls">
+            <button type="button" id="trace-reset" class="button button-text">Reset</button>
+            <div class="trace-controls-actions">
+              <button type="button" id="trace-back" class="button button-secondary">Back</button>
+              <button type="button" id="trace-reject" class="button button-danger" hidden>Reject</button>
+              <button type="button" id="trace-next" class="button button-primary">Next step</button>
+            </div>
+          </div>
+          <p class="sr-only" id="trace-announcement" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section architecture-section" id="architecture" aria-labelledby="architecture-title">
+      <div class="frame">
+        <div class="section-lead">
+          <div>
+            <p class="eyebrow">Proposed architecture</p>
+            <h2 id="architecture-title">Where decisions and writes happen</h2>
+          </div>
+          <p>The workflow coordinates the case. Agents propose a response, the broker checks authorization, and ITSM keeps the case record.</p>
+        </div>
+        <div class="architecture-map">
+          <div class="map-heading">
+            <h3>Request to system of record</h3>
+            <a class="source-link" href="#source-deck-4">Deck slide 4</a>
+          </div>
+          <div class="architecture-flow" id="architecture-flow" aria-label="Main request and write path"></div>
+          <div class="zone-grid" id="zone-grid" aria-label="Architecture components by trust zone"></div>
+          <div class="component-detail" id="component-detail"></div>
+        </div>
+        <div class="design-notes" id="design-notes"></div>
+      </div>
+    </section>
+
+    <section class="section capacity-section" id="capacity" aria-labelledby="capacity-title">
+      <div class="frame">
+        <div class="section-lead">
+          <div>
+            <p class="eyebrow">Pilot sizing</p>
+            <h2 id="capacity-title">What reaches the model?</h2>
+          </div>
+          <p>Change the Team A assumptions to see how correlation, request bursts and the model quota affect demand.</p>
+        </div>
+        <div class="capacity-shell">
+          <div class="capacity-inputs">
+            <div class="capacity-heading"><h3>Assumptions</h3><button type="button" id="capacity-reset" class="button button-text">Reset</button></div>
+            <form class="capacity-form" id="capacity-form" aria-label="Pilot sizing assumptions"></form>
+          </div>
+          <div class="capacity-output">
+            <h3>Derived demand</h3>
+            <div class="capacity-results" id="capacity-results"></div>
+          </div>
+        </div>
+        <div class="target-panel">
+          <div><p class="eyebrow">Validation</p><h3>Proposed pilot targets</h3></div>
+          <div class="target-list" id="target-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="evidence-section" aria-label="Design evidence">
+      <div class="frame">
+        <details class="evidence" id="evidence">
+          <summary>
+            <span><strong>Requirements and sources</strong><span>Trace the design back to the brief and Team A’s deck.</span></span>
+            <span class="details-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="evidence-body">
+            <div>
+              <h3>Functional requirements</h3>
+              <div id="requirements-list" class="requirements-list"></div>
+            </div>
+            <div>
+              <h3>Source references</h3>
+              <ul id="source-list" class="source-list"></ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section team-section" id="team" aria-labelledby="team-title">
+      <div class="frame team-layout">
+        <div><p class="eyebrow">Design Kata</p><h2 id="team-title">Team A</h2></div>
+        <p class="team-credit">A collaborative design kata project. This portfolio edition is published by Aditya Yadav.</p>
+      </div>
+    </section>
+    <noscript><p class="frame noscript">Enable JavaScript to use the local incident simulation, architecture explorer and pilot sizing model.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>AI Powered Autonomous Enterprise Operations</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
